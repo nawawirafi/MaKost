@@ -38,8 +38,15 @@ MaKost dibangun sesuai rancangan alur sistem pada [`Flowchart Sistem MaKost Maje
 
 ---
 
-## Cara Menjalankan Secara Lokal (XAMPP / Laragon / PHP Built-in)
+## Cara Menjalankan Secara Lokal (Laragon / XAMPP / PHP Built-in)
 
+### Opsi Tercepat (1-Klik di Windows / Laragon / XAMPP)
+1. Nyalakan layanan **MySQL/MariaDB** di Laragon atau XAMPP.
+2. Jalankan [`start-local.bat`](start-local.bat) (otomatis mendeteksi PHP dari PATH, Laragon, atau XAMPP dan menjalankan server di `http://localhost:8000`).
+3. Buka **`http://localhost:8000/install.php`** di browser lalu klik **Jalankan Instalasi Sekarang** — database `makost_db`, seluruh tabel, data awal Majene, dan `config/local.php` otomatis dibuat!
+4. Selesai! Buka **`http://localhost:8000/`**.
+
+### Opsi Manual
 1. **Impor Database MySQL/MariaDB**
    - Buat database dan tabel dari [`database/schema.sql`](database/schema.sql).
    - Impor data awal Kabupaten Majene dari [`database/seed.sql`](database/seed.sql).
@@ -47,11 +54,8 @@ MaKost dibangun sesuai rancangan alur sistem pada [`Flowchart Sistem MaKost Maje
    - Default koneksi di [`config/config.php`](config/config.php): `host=127.0.0.1`, `db=makost_db`, `user=root`, `pass=""`.
    - Untuk override lokal tanpa mengubah file tertrack Git, buat `config/local.php` atau atur environment variable `MAKOST_DB_HOST`, `MAKOST_DB_NAME`, `MAKOST_DB_USER`, `MAKOST_DB_PASS`.
 3. **Jalankan Aplikasi**
-   - Via XAMPP/Laragon: letakkan folder di `htdocs/MaKost` lalu buka `http://localhost/MaKost/`.
-   - Atau via PHP built-in server:
-     ```bash
-     php -S localhost:8000
-     ```
+   - Via Laragon/XAMPP: letakkan folder di `www/MaKost` atau `htdocs/MaKost`, lalu buka di browser.
+   - Atau via PHP built-in server: `php -S localhost:8000`.
 
 ### Akun Demo (`database/seed.sql`)
 Semua akun demo menggunakan kata sandi: **`password`**

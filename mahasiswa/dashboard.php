@@ -117,8 +117,9 @@ require dirname(__DIR__) . '/includes/header.php';
                                         <td class="small"><?= e($p['catatan_pemilik'] ?: '-') ?></td>
                                         <td>
                                             <div class="flex-row">
+                                                <a href="<?= e(appUrl('mahasiswa/bukti.php?id=' . (int) $p['id'])) ?>" class="btn btn-outline btn-sm">Bukti</a>
                                                 <a href="<?= e(whatsappUrl($p['wa_pemilik'], $waMsg)) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">
-                                                    WhatsApp Pemilik
+                                                    WhatsApp
                                                 </a>
                                                 <?php if ($p['status'] === 'Menunggu'): ?>
                                                     <form method="post" action="<?= e(appUrl('mahasiswa/dashboard.php')) ?>" style="margin:0;" onsubmit="return confirm('Batalkan pengajuan ini? Jika berupa Booking, kuota kamar yang dikunci akan dilepas kembali.');">

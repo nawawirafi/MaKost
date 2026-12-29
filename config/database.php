@@ -32,8 +32,9 @@ function db(): PDO
             . '<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#1e293b}'
             . '.box{background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:24px}</style></head><body>'
             . '<div class="box"><h2>Koneksi Database MaKost Belum Siap</h2>'
-            . '<p>Pastikan layanan MySQL/MariaDB aktif dan database <code>makost_db</code> sudah diimpor dari '
-            . '<code>database/schema.sql</code> serta <code>database/seed.sql</code>.</p>'
+            . '<p>Pastikan layanan MySQL/MariaDB aktif (Laragon/XAMPP) lalu jalankan '
+            . '<a href="' . htmlspecialchars(appUrl('install.php'), ENT_QUOTES, 'UTF-8') . '" style="color:#0f766e;font-weight:700;">Setup Installer 1-Klik (install.php)</a> '
+            . 'atau impor manual <code>database/schema.sql</code> serta <code>database/seed.sql</code>.</p>'
             . '<p>Sesuaikan kredensial pada <code>config/config.php</code> atau buat <code>config/local.php</code>.</p>'
             . '</div></body></html>';
         exit;

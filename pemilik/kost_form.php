@@ -345,13 +345,6 @@ require dirname(__DIR__) . '/includes/header.php';
                     <div class="form-group">
                         <label for="fotos">Unggah Foto Kost (JPG/PNG/WebP, maks 3 MB per foto, kompresi otomatis)</label>
                         <input type="file" id="fotos" name="fotos[]" accept="image/jpeg,image/png,image/webp" multiple>
-                        <?php if (!empty($existingFotos)): ?>
-                            <div class="gallery-thumbs mt-1">
-                                <?php foreach ($existingFotos as $ef): ?>
-                                    <img src="<?= e(appUrl($ef['file_path'])) ?>" alt="Foto tersimpan" style="cursor:default;">
-                                <?php endforeach; ?>
-                            </div>
-                        <?php endif; ?>
                     </div>
 
                     <div class="flex-row mt-2">
@@ -361,6 +354,41 @@ require dirname(__DIR__) . '/includes/header.php';
                         <a href="<?= e(appUrl('pemilik/dashboard.php')) ?>" class="btn btn-outline">Batal</a>
                     </div>
                 </form>
+
+                <?php if ($kost && !empty($existingFotos)): ?>
+                    <hr style="border:none;border-top:1px solid var(--border);margin:24px 0;">
+                    <h3 style="margin-top:0;">Kelola Galeri Foto Tersimpan (<?= count($existingFotos) ?>)</h3>
+                    <div class="kost-grid">
+                        <?php foreach ($existingFotos as $ef): ?>
+                            <div class="card">
+                                <img src="<?= e(appUrl($ef['file_path'])) ?>" alt="Foto kost" style="width:100%;aspect-ratio:16/10;object-fit:cover;">
+                                <div class="card-body" style="padding:12px;">
+                                    <div class="flex-row" style="justify-content:space-between;">
+                                        <?php if ((int) $ef['is_utama'] === 1): ?>
+                                            <span class="badge badge-success">Foto Utama</span>
+                                        <?php else: ?>
+                                            <form method="post" action="<?= e(appUrl('pemilik/foto_action.php')) ?>" style="margin:0;">
+                                                <?= csrfField() ?>
+                                                <input type="hidden" name="kost_id" value="<?= (int) $kost['id'] ?>">
+                                                <input type="hidden" name="foto_id" value="<?= (int) $ef['id'] ?>">
+                                                <input type="hidden" name="action" value="set_utama">
+                                                <button type="submit" class="btn btn-outline btn-sm">Jadikan Utama</button>
+                                            </form>
+                                        <?php endif; ?>
+
+                                        <form method="post" action="<?= e(appUrl('pemilik/foto_action.php')) ?>" style="margin:0;" onsubmit="return confirm('Hapus foto ini?');">
+                                            <?= csrfField() ?>
+                                            <input type="hidden" name="kost_id" value="<?= (int) $kost['id'] ?>">
+                                            <input type="hidden" name="foto_id" value="<?= (int) $ef['id'] ?>">
+                                            <input type="hidden" name="action" value="hapus">
+                                            <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
     </div>

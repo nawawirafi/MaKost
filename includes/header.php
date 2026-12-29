@@ -14,6 +14,7 @@ $flashes = consumeFlashes();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
+    <link rel="icon" type="image/svg+xml" href="<?= e(appUrl('assets/img/favicon.svg')) ?>">
     <link rel="stylesheet" href="<?= e(appUrl('assets/css/style.css')) ?>">
 </head>
 <body>
@@ -49,7 +50,9 @@ $flashes = consumeFlashes();
                     <a href="<?= e(appUrl('admin/dashboard.php')) ?>" class="<?= $activeNav === 'dashboard' ? 'active' : '' ?>">Panel Admin</a>
                     <a href="<?= e(appUrl('admin/kampus_area.php')) ?>" class="<?= $activeNav === 'kampus' ? 'active' : '' ?>">Kampus & Area</a>
                     <a href="<?= e(appUrl('admin/laporan.php')) ?>" class="<?= $activeNav === 'laporan' ? 'active' : '' ?>">Laporan</a>
+                    <a href="<?= e(appUrl('admin/users.php')) ?>" class="<?= $activeNav === 'users' ? 'active' : '' ?>">Pengguna</a>
                 <?php endif; ?>
+                <a href="<?= e(appUrl('profil.php')) ?>" class="<?= $activeNav === 'profil' ? 'active' : '' ?>">Profil</a>
                 <a href="<?= e(appUrl('logout.php')) ?>">Keluar (<?= e(explode(' ', $user['nama'])[0]) ?>)</a>
             <?php else: ?>
                 <a href="<?= e(appUrl('login.php')) ?>" class="<?= $activeNav === 'login' ? 'active' : '' ?>">Masuk</a>
