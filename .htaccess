@@ -1,0 +1,13 @@
+# MaKost Security Rules (Apache)
+Options -Indexes
+
+# Protect sensitive directories from direct web access
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|includes|database)/ - [F,L]
+</IfModule>
+
+# Block access to dotfiles and SQL files
+<FilesMatch "(^\.|\.sql$|\.env$)">
+    Require all denied
+</FilesMatch>

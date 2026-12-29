@@ -1,0 +1,14 @@
+# Environment & local config
+.env
+config/local.php
+
+# Uploaded user photos (keep folder with .gitkeep)
+uploads/kost/*
+!uploads/kost/.gitkeep
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

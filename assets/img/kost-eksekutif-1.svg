@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#312e81"/>
+  <rect x="115" y="110" width="570" height="310" rx="16" fill="#ffffff"/>
+  <rect x="115" y="110" width="570" height="44" rx="10" fill="#0f766e"/>
+  <rect x="155" y="185" width="130" height="90" rx="8" fill="#e0e7ff"/>
+  <rect x="335" y="185" width="130" height="90" rx="8" fill="#e0e7ff"/>
+  <rect x="515" y="185" width="130" height="90" rx="8" fill="#e0e7ff"/>
+  <rect x="155" y="305" width="490" height="80" rx="10" fill="#f1f5f9"/>
+  <text x="400" y="466" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#ffffff">Kost Eksekutif Lembang View • Majene</text>
+</svg>

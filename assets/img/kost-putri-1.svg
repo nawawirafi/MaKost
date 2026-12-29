@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#134e4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg1)"/>
+  <rect x="110" y="150" width="580" height="270" rx="16" fill="#f8fafc" opacity="0.96"/>
+  <polygon points="85,165 400,65 715,165" fill="#f59e0b"/>
+  <rect x="165" y="210" width="110" height="90" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="4"/>
+  <rect x="345" y="240" width="110" height="180" rx="8" fill="#0f172a"/>
+  <rect x="525" y="210" width="110" height="90" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="4"/>
+  <text x="400" y="468" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#ffffff">Pondok Putri Padhang-Padhang • Majene</text>
+</svg>
